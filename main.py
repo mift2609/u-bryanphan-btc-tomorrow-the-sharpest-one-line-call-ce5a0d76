@@ -1,20 +1,20 @@
-#!/usr/bin/env python3
-"""BTC Tomorrow: writes a one-sentence BTC/USD call to entry.txt."""
+# Entry: range + target tutup + alasan, dalam satu baris.
 import os
 
 ENTRY = (
-    "Tomorrow BTC closes at $51,840 as spot ETF inflows and short covering "
-    "above $50,000 squeeze thin offers into the weekly close."
+    "BTC besok: $92.400-$94.800, tutup di $93.600 — likuiditas tipis "
+    "memicu squeeze naik, tapi seller di $95.000 menahan breakout."
 )
+LIMIT = 160
 
 
-def main() -> None:
-    assert 1 <= len(ENTRY) <= 160 and ENTRY.endswith(".")
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
+def main():
+    assert len(ENTRY) <= LIMIT, f"entry too long: {len(ENTRY)} > {LIMIT}"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+        f.write(ENTRY + "\n")
     os.chmod(path, 0o644)
 
 
